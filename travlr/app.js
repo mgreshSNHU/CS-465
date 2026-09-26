@@ -1,4 +1,5 @@
 var createError = require('http-errors');
+var db = require('./app_server/models/db');
 var express = require('express');
 var hbs = require('hbs');
 var path = require('path');
