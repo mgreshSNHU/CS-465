@@ -1,0 +1,9 @@
+<div class="container-fluid py-3">
+  <h2 class="mb-4">Available Trips</h2>
+
+  <div class="row g-4">
+    <div class="col-md-4" *ngFor="let trip of trips">
+      <app-trip-card [trip]="trip"></app-trip-card>
+    </div>
+  </div>
+</div>

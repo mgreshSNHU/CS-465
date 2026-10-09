@@ -1,0 +1,76 @@
+<div class="container py-4">
+  <h2 class="mb-4">Add New Trip</h2>
+
+  <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+    {{ errorMessage }}
+  </div>
+
+  <form [formGroup]="addForm" (ngSubmit)="onSubmit()">
+    <div class="row g-3">
+
+      <div class="col-md-4">
+        <label for="code" class="form-label">Trip Code</label>
+        <input id="code" type="text" class="form-control"
+               formControlName="code" placeholder="GR002">
+      </div>
+
+      <div class="col-md-8">
+        <label for="name" class="form-label">Trip Name</label>
+        <input id="name" type="text" class="form-control"
+               formControlName="name" placeholder="Coral Bay Adventure">
+      </div>
+
+      <div class="col-md-4">
+        <label for="length" class="form-label">Duration</label>
+        <input id="length" type="text" class="form-control"
+               formControlName="length" placeholder="7 nights">
+      </div>
+
+      <div class="col-md-4">
+        <label for="start" class="form-label">Departure Date</label>
+        <input id="start" type="date" class="form-control"
+               formControlName="start">
+      </div>
+
+      <div class="col-md-4">
+        <label for="perPerson" class="form-label">Price per Person</label>
+        <input id="perPerson" type="text" class="form-control"
+               formControlName="perPerson" placeholder="$1,999">
+      </div>
+
+      <div class="col-md-6">
+        <label for="resort" class="form-label">Resort</label>
+        <input id="resort" type="text" class="form-control"
+               formControlName="resort" placeholder="Coral Bay Resort">
+      </div>
+
+      <div class="col-md-6">
+        <label for="image" class="form-label">Image Filename</label>
+        <input id="image" type="text" class="form-control"
+               formControlName="image" placeholder="reef1.jpg">
+        <div class="form-text">
+          Use an image filename already available in the application's assets.
+        </div>
+      </div>
+
+      <div class="col-12">
+        <label for="description" class="form-label">Description</label>
+        <textarea id="description" class="form-control"
+                  formControlName="description" rows="4"
+                  placeholder="Describe the trip..."></textarea>
+      </div>
+
+      <div class="col-12 mt-4 d-flex gap-2">
+        <button type="submit" class="btn btn-primary"
+                [disabled]="addForm.invalid || submitting">
+          {{ submitting ? 'Saving...' : 'Save Trip' }}
+        </button>
+
+        <a routerLink="/" class="btn btn-outline-secondary">
+          Cancel
+        </a>
+      </div>
+
+    </div>
+  </form>
+</div>

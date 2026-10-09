@@ -1,4 +1,4 @@
-const tripsEndpoint = 'http://localhost:3000/api/trips';
+const tripsEndpoint = `http://localhost:${process.env.PORT || 3000}/api/trips`;
 
 const options = {
   method: 'GET',
