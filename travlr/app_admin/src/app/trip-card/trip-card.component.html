@@ -26,12 +26,14 @@
 
     <p class="card-text">{{ trip.description }}</p>
     
-    <div class="card-footer bg-transparent border-0 pb-3">
-      <a
-        class="btn btn-outline-primary w-100"
-        [routerLink]="['/edit-trip', trip.code]">
-        Edit Trip
-      </a>
-    </div>
+    @if (authService.isLoggedIn()) {
+      <div class="card-footer bg-transparent border-0 pb-3">
+        <a
+          class="btn btn-outline-primary w-100"
+          [routerLink]="['/edit-trip', trip.code]">
+          Edit Trip
+        </a>
+      </div>
+    }
   </div>
 </div>

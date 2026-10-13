@@ -2,6 +2,7 @@ import { Component, Input } from '@angular/core';
 import { Trip } from '../models/trip';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-trip-card',
@@ -12,4 +13,6 @@ import { RouterLink } from '@angular/router';
 })
 export class TripCardComponent {
   @Input() trip!: Trip;
+
+  constructor(public authService: AuthService) {}
 }

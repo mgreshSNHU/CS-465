@@ -20,5 +20,6 @@ mongoose.connect(dbURI).catch((err) => {
 });
 
 require('./travlr');
+require('./user');
 
 module.exports = mongoose;
