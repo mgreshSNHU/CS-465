@@ -1,7 +1,8 @@
 const mongoose = require('mongoose');
 
 const host = process.env.DB_HOST || '127.0.0.1';
-const dbURI = `mongodb://${host}/travlr`;
+const dbName = process.env.DB_NAME || 'travlr';
+const dbURI = `mongodb://${host}/${dbName}`;
 
 mongoose.connection.on('connected', () => {
   console.log(`Mongoose connected to ${dbURI}`);
