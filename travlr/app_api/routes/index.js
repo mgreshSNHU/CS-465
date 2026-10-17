@@ -48,7 +48,7 @@ router
   .route('/trips/:tripCode')
   .get(ctrlTrips.tripsFindByCode)
   .put(authenticateJWT, ctrlTrips.tripsUpdateTrip)
-  .delete(ctrlTrips.tripsDeleteTrip);
+  .delete(authenticateJWT, ctrlTrips.tripsDeleteTrip);
 
 // Registration endpoint
 router
